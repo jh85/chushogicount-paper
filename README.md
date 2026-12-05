@@ -23,6 +23,7 @@ python3 scripts/verify_jcsa.py
 ```
 
 [Methods, sample results and optional proof-game replay](docs/jcsa-20261122.md) ·
+[All proof games and per-draw records (Zenodo)](docs/proof-games.md) ·
 [Cite this release](https://github.com/jh85/chushogicount-paper/releases/tag/jcsa-otb-20261122)
 
 ## Setup and checks
@@ -97,8 +98,9 @@ redraw samples or load historical records. The estimator also retains the
 paper's fixed static calibration inputs. Registered/strict normal-input bounds
 are nominal; the supplementary Clopper–Pearson-only construction is distinct.
 These are current source algorithms with recorded run settings, not a promise
-of byte-identical historical reruns. The original October code snapshots and per-game evidence
-remain outside this repository. Record-based tests require explicit generated
+of byte-identical historical reruns. The original October code snapshots remain outside this repository. The proof games
+and per-draw records of the final Lishogi and JCSA samples are archived on Zenodo; see
+[docs/proof-games.md](docs/proof-games.md). Record-based tests require explicit generated
 records/certificates; use each program's `--help` for those options.
 
 ## Lean

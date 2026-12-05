@@ -37,13 +37,22 @@ jcsa-audit-engine: setup
 # Verify the amended lishogi rule alongside the v0.2.1 sampling fixtures.
 CORRECTED_REV := ea6f874e5cad3ba8ccaf08bd2268a0f4e5a5481d
 CORRECTED_DIR := out/engine-midstep
-.PHONY: test-sakishishi
-test-sakishishi: setup
+.PHONY: corrected-engine test-sakishishi
+corrected-engine: setup
 	@if ! test -d "$(CORRECTED_DIR)"; then \
 		git -C "$(ENGINE_DIR)" fetch --depth 1 origin "$(CORRECTED_REV)" && \
 		git -C "$(ENGINE_DIR)" worktree add --detach "$(abspath $(CORRECTED_DIR))" "$(CORRECTED_REV)"; \
 	fi
 	@test "$$(git -C "$(CORRECTED_DIR)" rev-parse HEAD)" = "$(CORRECTED_REV)"
+
+test-sakishishi: corrected-engine
 	$(MAKE) -C "$(CORRECTED_DIR)" chushogi-gen
 	CHU_ENGINE="$(abspath $(CORRECTED_DIR))/chushogi-gen" $(PYTHON) tests/jcsa_cases/build.py --corrected-lishogi
 	CHU_ENGINE="$(abspath $(CORRECTED_DIR))/chushogi-gen" $(PYTHON) tests/test_jcsa.py --cases out/fixtures/jcsa-midstep/cases.json
+
+# Optional replay of the archived lishogi proof games (docs/proof-games.md). The checker
+# applies every move, tests each reply to an active flag under the corrected rule, and
+# compares the final board, side to move, flag and status with the target.
+.PHONY: lishogi-midstep-check
+lishogi-midstep-check: corrected-engine
+	$(MAKE) -C src/jcsa/lishogi_midstep
