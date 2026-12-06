@@ -60,3 +60,11 @@ SHA-256 of each draw id.
 The records keep each draw's seed next to its position. A Lishogi S1 or S3 target is
 `Sampler.sample(random.Random(seed))` with the samplers built in `src/plan/estimate.py`
 (`_init`, `_work`).
+
+## Lishogi interval inputs
+
+`python3 scripts/check_lishogi_inputs.py` checks every input of the Lishogi interval in
+`src/plan/allcp_bracket.py`: the two fixed-seed survey logs in
+[`data/lishogi-surveys/`](../data/lishogi-surveys/README.md), the sample counts in the
+Zenodo draw records, and I10 for every proven nonmember and every certified draw. It then
+reproduces the interval [1.97511, 1.97669] × 10¹⁶⁴ (Black to move). It takes under a minute.

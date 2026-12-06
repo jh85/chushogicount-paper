@@ -100,7 +100,10 @@ are nominal; the supplementary Clopper–Pearson-only construction is distinct.
 These are current source algorithms with recorded run settings, not a promise
 of byte-identical historical reruns. The original October code snapshots remain outside this repository. The proof games
 and per-draw records of the final Lishogi and JCSA samples are archived on Zenodo; see
-[docs/proof-games.md](docs/proof-games.md). Record-based tests require explicit generated
+[docs/proof-games.md](docs/proof-games.md). The logs of the two Lishogi surveys (seeds 171
+and 173) are in [data/lishogi-surveys/](data/lishogi-surveys/README.md), and
+`python3 scripts/check_lishogi_inputs.py` checks every input of the Lishogi interval
+against them and the Zenodo records. Record-based tests require explicit generated
 records/certificates; use each program's `--help` for those options.
 
 ## Lean
