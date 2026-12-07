@@ -24,6 +24,7 @@ python3 scripts/verify_jcsa.py
 
 [Methods, sample results and optional proof-game replay](docs/jcsa-20261122.md) ·
 [All proof games and per-draw records (Zenodo)](docs/proof-games.md) ·
+[Recheck of all nonmember claims](docs/proof-games.md#jcsa-nonmember-claims) ·
 [Cite this release](https://github.com/jh85/chushogicount-paper/releases/tag/jcsa-otb-20261122)
 
 ## Setup and checks

@@ -56,3 +56,20 @@ test-sakishishi: corrected-engine
 .PHONY: lishogi-midstep-check
 lishogi-midstep-check: corrected-engine
 	$(MAKE) -C src/jcsa/lishogi_midstep
+
+# Recheck of the JCSA nonmember claims with the production run's frozen code
+# (scripts/check_jcsa_nonmembers.py). The run's C++ sources include the engine through the
+# relative path ../../../chushogi/src, so they are built in a copy under out/jcsa-frozen
+# whose chushogi entry points at the pinned engine. With the run's compiler (GCC 15.2,
+# x86_64 Linux) the binaries are byte-identical to the run's.
+JCSA_FROZEN := frozen/jcsa-otb-20261118
+JCSA_FROZEN_OUT := out/jcsa-frozen
+.PHONY: jcsa-frozen
+jcsa-frozen: engine
+	mkdir -p $(JCSA_FROZEN_OUT)/src/plan $(JCSA_FROZEN_OUT)/src/jcsa $(JCSA_FROZEN_OUT)/frozen/bin
+	cp -Rp $(JCSA_FROZEN)/src/plan/cpp $(JCSA_FROZEN_OUT)/src/plan/
+	cp -Rp $(JCSA_FROZEN)/src/jcsa/native_audit $(JCSA_FROZEN_OUT)/src/jcsa/
+	ln -sfn ../engine $(JCSA_FROZEN_OUT)/chushogi
+	$(MAKE) -C $(JCSA_FROZEN_OUT)/src/plan/cpp
+	$(MAKE) -C $(JCSA_FROZEN_OUT)/src/jcsa/native_audit
+	cp $(ENGINE_DIR)/chushogi-gen $(JCSA_FROZEN_OUT)/src/plan/cpp/chu-plan $(JCSA_FROZEN_OUT)/.engines/jcsa-native-audit $(JCSA_FROZEN_OUT)/frozen/bin/
